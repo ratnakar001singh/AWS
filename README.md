@@ -14,8 +14,10 @@ This repository showcases my hands-on AWS cloud infrastructure implementations, 
 * **High Availability & Load Balancing:** Deployed an internet-facing Application Load Balancer (`shopsmart-alb`) across two Availability Zones routing HTTP traffic to private EC2 instances via `shopsmart-tg`.
 * **Auto Scaling & Alerting:** Configured an Auto Scaling Group (`Min: 2, Desired: 2, Max: 4`) with a Target Tracking CPU scaling policy, ELB health checks, and Amazon SNS email alerts.
 
-### 3. 03 - AWS S3 Project Secure Document Storage and Disaster *(In Progress)*
-* **Enterprise Storage & DR:** Implementing S3 bucket segmentation, versioning recovery, lifecycle storage-class transitions, SSE-KMS encryption, pre-signed URLs, static website hosting, Cross-Region Replication (CRR), and Object Lock.
+### 3. [03 - AWS S3 Project Secure Document Storage and Disaster](./03%20-%20AWS%20S3%20Project%20Secure%20Document%20Storage%20and%20Disaster)
+* **Storage Segmentation & Lifecycle:** Architected isolated buckets for production documents (`eu-north-1`), static website hosting, audit logging, and Object Lock WORM compliance, with versioning recovery and prefix-based lifecycle transitions (`incoming/` 7-day expiration, `archive/` 30-day transition to Glacier Flexible Retrieval).
+* **Zero-Trust Security & Access:** Enforced Block Public Access, SSE-KMS (`aws/s3`) encryption with S3 Bucket Keys, least-privilege IAM/Bucket policies, scoped S3 Access Points (`docuvault-app-ap`), CORS, and time-limited Pre-Signed URLs.
+* **Cross-Region Disaster Recovery & Auditing:** Configured Cross-Region Replication (CRR) to Mumbai (`ap-south-1`) for KMS-encrypted objects, alongside S3 Server Access Logging, CloudTrail Event History, and CloudWatch Request Metrics.
 
 ### 4. [04 - AWS MULTI-VPC NETWORKING, VPC PEERING, JUMP SERVER AND DATABASE CONNECTIVITY](./04%20-%20AWS%20MULTI-VPC%20NETWORKING%2C%20VPC%20PEERING%2C%20JUMP%20SERVER%20AND%20DATABASE%20CONNECTIVITY)
 * **Multi-VPC Isolation & Peering:** Connected separate Application and Database VPCs across regions using VPC Peering and custom route tables.
